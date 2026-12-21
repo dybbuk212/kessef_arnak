@@ -45,8 +45,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ma-payroll
       '@noble/hashes':
-        specifier: ^1.7.0
-        version: 1.8.2
+        specifier: ^2.5.1
+        version: 2.5.1
       drizzle-orm:
         specifier: ^0.45.4
         version: 0.45.4(@cloudflare/workers-types@4.20260702.1)(gel@2.2.1)
@@ -564,9 +564,9 @@ packages:
   '@kessef/import-engine@file:packages/import-engine':
     resolution: {directory: packages/import-engine, type: directory}
 
-  '@noble/hashes@1.8.2':
-    resolution: {integrity: sha512-VikVyIydzTgljeRv24Tm3dC6OlUzV9maz6WNtXgNsXXqSWsLggZ5SiVRjnIOuPIscCxpV/8PszvRW2mpsVgKBA==}
-    engines: {node: ^14.21.3 || >=16}
+  '@noble/hashes@2.5.1':
+    resolution: {integrity: sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g==}
+    engines: {node: '>= 20.19.0'}
 
   '@oxc-project/types@0.163.0':
     resolution: {integrity: sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==}
@@ -2148,7 +2148,7 @@ snapshots:
     dependencies:
       '@kessef/ledger-engine': link:packages/ledger-engine
 
-  '@noble/hashes@1.8.2': {}
+  '@noble/hashes@2.5.1': {}
 
   '@oxc-project/types@0.163.0': {}
 

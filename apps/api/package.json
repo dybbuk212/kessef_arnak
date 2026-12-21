@@ -19,7 +19,7 @@
     "hono": "^4.13.27",
     "drizzle-orm": "^0.45.4",
     "zod": "^4.6.7",
-    "@noble/hashes": "^1.7.0",
+    "@noble/hashes": "^2.5.1",
     "@kessef/import-engine": "workspace:*"
   },
   "devDependencies": {
