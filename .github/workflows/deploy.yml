@@ -1,0 +1,30 @@
+name: Deploy Cloudflare Worker
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      # A production environment reviewer approves this job before any remote
+      # migration or deploy. Back up and validate existing data before dispatch.
+      - name: Apply control migrations
+        run: pnpm --filter @kessef/api exec wrangler d1 migrations apply CONTROL_DB --remote
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" }
+      - name: Apply tenant migrations
+        run: pnpm --filter @kessef/api exec wrangler d1 migrations apply TENANT_DB_001 --remote
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" }
+      - name: Deploy Worker and web assets
+        run: pnpm --filter @kessef/api deploy
+        env: { CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}", CLOUDFLARE_ACCOUNT_ID: "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" }

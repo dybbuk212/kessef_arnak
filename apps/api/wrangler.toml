@@ -1,0 +1,64 @@
+name = "kessef-web"
+account_id = "99bee5e49f17b463a11027813ef71b80"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+preview_urls = false
+
+# Build apps/web first. The Worker owns /api and serves the SPA/static files.
+assets = { directory = "../web/dist", binding = "ASSETS", run_worker_first = ["/api/*", "/health"] }
+
+[observability]
+enabled = true
+
+[vars]
+ALLOWED_ORIGINS = "https://kessef-web.pages.dev,https://kessef.ma,https://nexoria.my,https://www.nexoria.my"
+SESSION_COOKIE_NAME = "kessef_session"
+
+# --- Resource IDs below were created 2026-12-21 (see DEPLOY.md §0bis) ---
+# Control plane (users, sessions, organizations, memberships, edi_jobs).
+# Current bootstrap points both bindings to the existing D1 for compatibility.
+# Production multi-tenant setup must provision one company D1 per tenant and
+# set each organization's d1_binding_name to its explicit Worker binding.
+[[d1_databases]]
+binding = "CONTROL_DB"
+database_name = "kessef"
+database_id = "055a30b3-dec7-4490-9f70-6c9f4d4a48bd"
+migrations_dir = "../../packages/db/migrations/control"
+
+[[d1_databases]]
+binding = "TENANT_DB_001"
+database_name = "kessef"
+database_id = "055a30b3-dec7-4490-9f70-6c9f4d4a48bd"
+migrations_dir = "../../packages/db/migrations/tenant"
+
+[[kv_namespaces]]
+binding = "TENANT_CACHE"
+id = "943dca57192a45f2abc919598042f800"
+
+[[r2_buckets]]
+binding = "FILES_BUCKET"
+bucket_name = "kessef"
+# No preview_bucket_name: local dev emulates R2; remote preview reuses this bucket.
+
+[[queues.producers]]
+binding = "EDI_QUEUE"
+queue = "kessef-edi-jobs"
+
+[[queues.consumers]]
+queue = "kessef-edi-jobs"
+max_batch_size = 5
+max_batch_timeout = 10
+max_retries = 3
+dead_letter_queue = "kessef-edi-jobs-dlq"
+
+[[queues.producers]]
+binding = "IMPORT_QUEUE"
+queue = "kessef-import-jobs"
+
+[[queues.consumers]]
+queue = "kessef-import-jobs"
+max_batch_size = 1
+max_batch_timeout = 5
+max_retries = 3
+dead_letter_queue = "kessef-import-jobs-dlq"

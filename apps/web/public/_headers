@@ -1,0 +1,17 @@
+# Cloudflare Pages security headers — fixes scanner alerts:
+# CSP not set, clickjacking (X-Frame-Options / frame-ancestors), HSTS not set,
+# missing cache directives. Applied to every Pages response.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; script-src-elem 'self' https://static.cloudflareinsights.com; style-src 'self'; style-src-attr 'none'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://kessef-web.jkharchafi.workers.dev https://api.nexoria.my https://cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-site
+  Cache-Control: no-cache
+
+# Hashed Vite assets are immutable — cache them long-term.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

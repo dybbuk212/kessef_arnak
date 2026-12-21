@@ -1,0 +1,11 @@
+# Copy this file to `.dev.vars` (git-ignored, NEVER commit the real one):
+#   cp .dev.vars.example .dev.vars
+# Fill values LOCALLY only. In GitHub use repo Secrets; on Cloudflare use
+# `wrangler secret put <NAME>`. No token/key/secret ever belongs in the repo.
+#
+# Auth for `wrangler` CLI itself is normally done with `wrangler login`,
+# or by exporting these in your shell before deploying:
+#   export CLOUDFLARE_API_TOKEN=<token-with-Workers+D1+R2+KV+Queues-edit>
+#   export CLOUDFLARE_ACCOUNT_ID=<your-account-id>
+CLOUDFLARE_API_TOKEN=
+CLOUDFLARE_ACCOUNT_ID=

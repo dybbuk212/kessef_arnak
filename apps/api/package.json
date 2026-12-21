@@ -1,0 +1,30 @@
+{
+  "name": "@kessef/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "deploy": "wrangler deploy",
+    "build": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@kessef/db": "workspace:*",
+    "@kessef/ledger-engine": "workspace:*",
+    "@kessef/ma-cgnc": "workspace:*",
+    "@kessef/ma-edi": "workspace:*",
+    "@kessef/ma-payroll": "workspace:*",
+    "hono": "^4.13.27",
+    "drizzle-orm": "^0.45.4",
+    "zod": "^4.6.7",
+    "@noble/hashes": "^1.7.0",
+    "@kessef/import-engine": "workspace:*"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0",
+    "@cloudflare/workers-types": "^4.20241205.0",
+    "typescript": "^5.9.3"
+  }
+}

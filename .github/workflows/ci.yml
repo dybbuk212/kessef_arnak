@@ -1,0 +1,18 @@
+name: CI
+on: [pull_request, push]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # No `version:` here: pnpm/action-setup reads "packageManager"
+      # (pnpm@9.12.0) from the root package.json. Specifying a version in
+      # BOTH places fails with "Multiple versions of pnpm specified".
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm turbo typecheck test
