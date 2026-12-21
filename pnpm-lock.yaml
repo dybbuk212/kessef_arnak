@@ -18,8 +18,8 @@ importers:
         specifier: ^2.11.17
         version: 2.11.17
       typescript:
-        specifier: ^7.1.2
-        version: 7.1.2
+        specifier: ^5.9.3
+        version: 5.9.3
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))
@@ -45,24 +45,24 @@ importers:
         specifier: workspace:*
         version: link:../../packages/ma-payroll
       '@noble/hashes':
-        specifier: ^2.5.1
-        version: 2.5.1
+        specifier: ^1.7.0
+        version: 1.8.2
       drizzle-orm:
         specifier: ^0.45.4
-        version: 0.45.4(@cloudflare/workers-types@5.20261217.1)(gel@2.2.1)
+        version: 0.45.4(@cloudflare/workers-types@4.20260702.1)(gel@2.2.1)
       hono:
-        specifier: ^5.0.3
-        version: 5.0.3
+        specifier: ^4.13.27
+        version: 4.13.27
       zod:
         specifier: ^4.6.7
         version: 4.6.7
     devDependencies:
       '@cloudflare/workers-types':
-        specifier: ^5.20261217.1
-        version: 5.20261217.1
+        specifier: ^4.20241205.0
+        version: 4.20260702.1
       typescript:
-        specifier: ^7.1.2
-        version: 7.1.2
+        specifier: ^5.9.3
+        version: 5.9.3
       wrangler:
         specifier: ^4.176.0
         version: 4.176.0(@types/node@26.6.12)(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)))
@@ -116,8 +116,8 @@ importers:
         specifier: ^4.3.5
         version: 4.3.5
       typescript:
-        specifier: ^7.1.2
-        version: 7.1.2
+        specifier: ^5.9.3
+        version: 5.9.3
       vite:
         specifier: ^8.4.4
         version: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)
@@ -126,11 +126,11 @@ importers:
     dependencies:
       drizzle-orm:
         specifier: ^0.45.4
-        version: 0.45.4(@cloudflare/workers-types@5.20261217.1)(gel@2.2.1)
+        version: 0.45.4(@cloudflare/workers-types@4.20260702.1)(gel@2.2.1)
     devDependencies:
       '@cloudflare/workers-types':
-        specifier: ^5.20261217.1
-        version: 5.20261217.1
+        specifier: ^4.20241205.0
+        version: 4.20260702.1
 
   packages/import-engine:
     dependencies:
@@ -209,11 +209,11 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@cloudflare/workers-types@4.20260702.1':
+    resolution: {integrity: sha512-mOhf5TUEB1m2vPrxtqoIGfz0fUC9xyxRDx5gWHy5s+OCo6dcV+g7wI1R7gYCMFohhqF/2y2xeKVwMwCJjfn/WA==}
+
   '@cloudflare/workers-types@5.20261216.1':
     resolution: {integrity: sha512-/mL94z0tfDmCqzcRegW8hJ/O8R8qMXXcTISmmmbWWVg7+t3m9O7s4h9o+NeIES5ZQH1i7C/rx6jg4Z4W5AgATw==}
-
-  '@cloudflare/workers-types@5.20261217.1':
-    resolution: {integrity: sha512-0Mav2trcrOoKasQhMZ23WjvmwMMRGfM2obbKsn24dWEq6i/75pZHy/4qNLkqrPQZjNG1N02o3zZokwbw74Zdqg==}
 
   '@cloudflare/workers-utils@0.67.0':
     resolution: {integrity: sha512-7ZCqJV2qiOYJ91rF+2GZXSlT9IJnTEnVsYUhgujRsnd1OYw3Eq2FBlpsSxHVTG2TWF1vS+0OReZWUStmkPkV8w==}
@@ -564,9 +564,9 @@ packages:
   '@kessef/import-engine@file:packages/import-engine':
     resolution: {directory: packages/import-engine, type: directory}
 
-  '@noble/hashes@2.5.1':
-    resolution: {integrity: sha512-mhnBGOEFngMqupzVZ3fN0kiDrb5SMM9mXnG3FE4FlUSR+wRlaUr1P5GGvTc7aaiZfW5ZtDwPMILuy7IyNpIE4g==}
-    engines: {node: '>= 20.19.0'}
+  '@noble/hashes@1.8.2':
+    resolution: {integrity: sha512-VikVyIydzTgljeRv24Tm3dC6OlUzV9maz6WNtXgNsXXqSWsLggZ5SiVRjnIOuPIscCxpV/8PszvRW2mpsVgKBA==}
+    engines: {node: ^14.21.3 || >=16}
 
   '@oxc-project/types@0.163.0':
     resolution: {integrity: sha512-qhrnX/CaAe5hmDfzReWpZifJ7hJ7hfR4ChsDF355GjyoQAJjB2wXy5aFvJqpNCu1sEevUO45REl7JgtF1X+y8w==}
@@ -853,132 +853,6 @@ packages:
 
   '@types/yargs@17.0.24':
     resolution: {integrity: sha512-6i0aC7jV6QzQB8ne1joVZ0eSFIstHsCrobmOtghM11yGlH0j43FKL2UhWdELkyps0zuf7qVTUVCCR+tgSlyLLw==}
-
-  '@typescript/typescript-aix-ppc64@7.1.2':
-    resolution: {integrity: sha512-YsNgZa+GznqU44qLeZgixR7cwSCJO9WHuI0bf7CtPV8Z1knfzy5kIU/I+P5b4BLtNNLyz6OAbDHLzCFN+jJLpg==}
-    engines: {node: '>=16.20.0'}
-    cpu: [ppc64]
-    os: [aix]
-
-  '@typescript/typescript-android-arm64@7.1.2':
-    resolution: {integrity: sha512-n2PyVOnlJtU4vqVxi2U3DknIcKjuGwGgXBiOjo3UOmF2isK3a14iZGTeNBjUZSGcmaU2t8OBuEXOtq3oPv5Iqw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [android]
-
-  '@typescript/typescript-darwin-arm64@7.1.2':
-    resolution: {integrity: sha512-ROVgh8dtipoZEPF/9iT0KXjmSYYqEvJkE0lZ04hCOXuJM7aaZk/cqorkjTTxTg5flNNmgTkinIMKLso7xsqQAA==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [darwin]
-
-  '@typescript/typescript-darwin-x64@7.1.2':
-    resolution: {integrity: sha512-M6lYqP/RRk/R7qhC1/1w529Ta9j+xPmPC07VVqJffPRDcSeV6gapFu3z6kpjv8pt5D3ukjjonG7OZ+6laa4A9Q==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [darwin]
-
-  '@typescript/typescript-freebsd-arm64@7.1.2':
-    resolution: {integrity: sha512-HwXqnoIqGZw5Tqkg6rErOfs2LSsvQDJ1+QwoPVVVlS5UI9mUIc0/h+yAO6guvSn4gg9RqfcvxP2kcIIV4CxGGw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [freebsd]
-
-  '@typescript/typescript-freebsd-x64@7.1.2':
-    resolution: {integrity: sha512-rrb0b6dPAgqvLCu6/dz7+urwmnikpWlbo7f75GjZTL1yZzM0KTiDH3o+2uKorWW0U2+EoUHnzDxMKKWOFXB/0A==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [freebsd]
-
-  '@typescript/typescript-linux-arm64@7.1.2':
-    resolution: {integrity: sha512-zq0kYEeJC23DfgGqh8muxOJEAhNxbWpsHpjz1iSex7sO7mX5tGZsLPmIGQO7IkJPQYNLxSQRX4FHpvH094uT1w==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [linux]
-
-  '@typescript/typescript-linux-arm@7.1.2':
-    resolution: {integrity: sha512-FyanH4+/SarhqHEKDgTEObfKxoIWAlyMCwU37gAoZY9S3Fz6IOttqXQzL4QWac2hGZglbLw8RWyNiDcU9gGO0Q==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm]
-    os: [linux]
-
-  '@typescript/typescript-linux-loong64@7.1.2':
-    resolution: {integrity: sha512-0KSGwfqibTsLMvWZ7Y7jqZNeGYLpi8ckcbW9Ucm9/nuyIrbo305TcQcpDw0Cr+Mq5+LNnCLyYBjAsqtOb9q13w==}
-    engines: {node: '>=16.20.0'}
-    cpu: [loong64]
-    os: [linux]
-
-  '@typescript/typescript-linux-mips64el@7.1.2':
-    resolution: {integrity: sha512-XOOBsphHfdsTli6N7YE7NjkEVimdEABnlM1uebgI7nkmPJfJNjWcx9+y90UnKL/vY6w84XriVtClZySTb4VUTQ==}
-    engines: {node: '>=16.20.0'}
-    cpu: [mips64el]
-    os: [linux]
-
-  '@typescript/typescript-linux-ppc64@7.1.2':
-    resolution: {integrity: sha512-39qp4v0NxL4XMmTpFks6IMSgsDmJnXKXCF7X/QQav3saRdETDIqd2CVN+z3zr/h9xywlwSt3/d+Wf7lmcn3Yow==}
-    engines: {node: '>=16.20.0'}
-    cpu: [ppc64]
-    os: [linux]
-
-  '@typescript/typescript-linux-riscv64@7.1.2':
-    resolution: {integrity: sha512-DLoZiLLG20x0PijSJ6dNzxrrzyTNRSzxg5tJQitP1kUp7noNuaZgVR2LGBnv0/wZQzvTNJZZ1JY5Accsu5GLXQ==}
-    engines: {node: '>=16.20.0'}
-    cpu: [riscv64]
-    os: [linux]
-
-  '@typescript/typescript-linux-s390x@7.1.2':
-    resolution: {integrity: sha512-QM2qw0r6ipAknjGP+MAudLz8A6AWOy+Omy0MI7sFGRfP4XqcHOStZLS4IQa24wyfB6IilEo0jBnEcBpmIcRwyQ==}
-    engines: {node: '>=16.20.0'}
-    cpu: [s390x]
-    os: [linux]
-
-  '@typescript/typescript-linux-x64@7.1.2':
-    resolution: {integrity: sha512-LSv/JtN5OWFCbptROBUlqgGaYF1f7oF8jDCvrZiGIUQJZZEfCWI6QPVzV3L/o8at0PavPSzrjVhfUPdpJvg0cg==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [linux]
-
-  '@typescript/typescript-netbsd-arm64@7.1.2':
-    resolution: {integrity: sha512-SIdelBM3Ez7gnKRKX7E+G3amRZxOfFOXNBG1+ctQ2o1WwXu1xv9vFUJZMNtEphmAA+X/kn1qMICra3Ere6xnBw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [netbsd]
-
-  '@typescript/typescript-netbsd-x64@7.1.2':
-    resolution: {integrity: sha512-2ARc0RcV2C4ZMk5IGY2F7CwxQG109haDqKhW/ipjcqwcpirBA6Hsco80Fd1BEmEsEZZxRCNRsOTYDmry4hmvjg==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [netbsd]
-
-  '@typescript/typescript-openbsd-arm64@7.1.2':
-    resolution: {integrity: sha512-7jGJg4ONS55EDZ1XM9NjAh8KMzs12d8Z5D9fNmXZCENUV9w9DsbTi6+tuJkZz+duv/2qwG4DN/uAjl/Hjld/mw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [openbsd]
-
-  '@typescript/typescript-openbsd-x64@7.1.2':
-    resolution: {integrity: sha512-9eVxgWWbFYKitj1QdWooGuGtkRi9/G0voRkavzDSofnCeKk66fGTRnpl77JoeQvrQURQu2NdbE6W+1giO6Mpnw==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [openbsd]
-
-  '@typescript/typescript-sunos-x64@7.1.2':
-    resolution: {integrity: sha512-o38jupUDH8Q+JE1i8CKZU4Qo54LTmpwXec0zajQ9L/hxSR/C/9NRYWa1oTM5KOBIAiPKThx5zCWNs0UNEfIeLg==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [sunos]
-
-  '@typescript/typescript-win32-arm64@7.1.2':
-    resolution: {integrity: sha512-rX04yghyJ/j+MHeTZ4tF+UEGxJd5ou3vN8/MhEP1HyiGwxDx+di6AWv7jfQppBW5L31d9eIraIgkI64SDwYiFA==}
-    engines: {node: '>=16.20.0'}
-    cpu: [arm64]
-    os: [win32]
-
-  '@typescript/typescript-win32-x64@7.1.2':
-    resolution: {integrity: sha512-SNVdGaIOq1Ju3DwgbFp6ZgO3mLjR2Glav8VZkTVcfl3yrVVnU5XXKHLHzSNuuQzh/eB72A/+ekqeJ3vr8ofvgQ==}
-    engines: {node: '>=16.20.0'}
-    cpu: [x64]
-    os: [win32]
 
   '@vitejs/plugin-react@6.3.1':
     resolution: {integrity: sha512-kYc/mQZ8hnpFXNJXdrbm6kUbLya+V+Q5o3V2j06tR+4lVSyY9Pgx0eBw+eYTVseNUiMY2hr/3PM/EHVOYNKuHw==}
@@ -1391,9 +1265,9 @@ packages:
     resolution: {integrity: sha512-T2UbfbBEF32wiepXIsMlTW9+dDYC6wMh/t/vYA4tuOMKqWz/n3vr1NFSxQiyP+zk2mXsoMA/i/7qV6LKut1t1A==}
     engines: {node: '>= 0.4'}
 
-  hono@5.0.3:
-    resolution: {integrity: sha512-2xMH6gh8+aX9cAOtx+IflNZIwEHP5tvs7ENACWW07kyAIAdSqKl3XkfcTvZLfIgmAuPvhOSVcCW6toMOMpHANw==}
-    engines: {node: '>=22.12.0'}
+  hono@4.13.27:
+    resolution: {integrity: sha512-5C6wX4P3eIpQpE7bLNu5ED904q9OrKPP4DkXBlu/PAW20332ttTi/bbZF9j5PC60g7jkSxe6BOzkB6XLciq2mQ==}
+    engines: {node: '>=16.9.0'}
 
   html2canvas@1.4.1:
     resolution: {integrity: sha512-fPU6BHNpsyIhr8yyMpTLLxAbkaK8ArIBcmZIRiBLiDhjeqvXolaEmDGmELFuX9I4xDcaKKcJl+TKZLqruBbmWA==}
@@ -1809,9 +1683,9 @@ packages:
     resolution: {integrity: sha512-ISA2d/v3zKaj1OCzV+KX6kAzjU44x0+1p6YrP+NYWzxm7L4CoXwxFAJhzpWEsMmTwOs8bFiV8ms8olpu8QTY0w==}
     hasBin: true
 
-  typescript@7.1.2:
-    resolution: {integrity: sha512-cdQgy9zeZD9/O33DgeCRmRCC2Krndfwy28I/iE3smiIe94nXIxVHOHTWDa/uVFOXVjsUlc6IWAgtn7cGAVIEog==}
-    engines: {node: '>=16.20.0'}
+  typescript@5.9.3:
+    resolution: {integrity: sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw==}
+    engines: {node: '>=14.17'}
     hasBin: true
 
   undici-types@5.26.5:
@@ -2019,9 +1893,9 @@ snapshots:
   '@cloudflare/workerd-windows-64@1.20261216.1':
     optional: true
 
-  '@cloudflare/workers-types@5.20261216.1': {}
+  '@cloudflare/workers-types@4.20260702.1': {}
 
-  '@cloudflare/workers-types@5.20261217.1': {}
+  '@cloudflare/workers-types@5.20261216.1': {}
 
   '@cloudflare/workers-utils@0.67.0(vitest@5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)))':
     dependencies:
@@ -2274,7 +2148,7 @@ snapshots:
     dependencies:
       '@kessef/ledger-engine': link:packages/ledger-engine
 
-  '@noble/hashes@2.5.1': {}
+  '@noble/hashes@1.8.2': {}
 
   '@oxc-project/types@0.163.0': {}
 
@@ -2485,69 +2359,6 @@ snapshots:
     dependencies:
       '@types/yargs-parser': 21.0.3
 
-  '@typescript/typescript-aix-ppc64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-android-arm64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-darwin-arm64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-darwin-x64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-freebsd-arm64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-freebsd-x64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-linux-arm64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-linux-arm@7.1.2':
-    optional: true
-
-  '@typescript/typescript-linux-loong64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-linux-mips64el@7.1.2':
-    optional: true
-
-  '@typescript/typescript-linux-ppc64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-linux-riscv64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-linux-s390x@7.1.2':
-    optional: true
-
-  '@typescript/typescript-linux-x64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-netbsd-arm64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-netbsd-x64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-openbsd-arm64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-openbsd-x64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-sunos-x64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-win32-arm64@7.1.2':
-    optional: true
-
-  '@typescript/typescript-win32-x64@7.1.2':
-    optional: true
-
   '@vitejs/plugin-react@6.3.1(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))':
     dependencies:
       '@rolldown/pluginutils': 1.1.2
@@ -2731,9 +2542,9 @@ snapshots:
 
   dotenv@16.3.1: {}
 
-  drizzle-orm@0.45.4(@cloudflare/workers-types@5.20261217.1)(gel@2.2.1):
+  drizzle-orm@0.45.4(@cloudflare/workers-types@4.20260702.1)(gel@2.2.1):
     optionalDependencies:
-      '@cloudflare/workers-types': 5.20261217.1
+      '@cloudflare/workers-types': 4.20260702.1
       gel: 2.2.1
 
   dunder-proto@1.0.1:
@@ -2920,7 +2731,7 @@ snapshots:
     dependencies:
       function-bind: 1.1.2
 
-  hono@5.0.3: {}
+  hono@4.13.27: {}
 
   html2canvas@1.4.1:
     dependencies:
@@ -3326,29 +3137,7 @@ snapshots:
       '@turbo/windows-64': 2.11.17
       '@turbo/windows-arm64': 2.11.17
 
-  typescript@7.1.2:
-    optionalDependencies:
-      '@typescript/typescript-aix-ppc64': 7.1.2
-      '@typescript/typescript-android-arm64': 7.1.2
-      '@typescript/typescript-darwin-arm64': 7.1.2
-      '@typescript/typescript-darwin-x64': 7.1.2
-      '@typescript/typescript-freebsd-arm64': 7.1.2
-      '@typescript/typescript-freebsd-x64': 7.1.2
-      '@typescript/typescript-linux-arm': 7.1.2
-      '@typescript/typescript-linux-arm64': 7.1.2
-      '@typescript/typescript-linux-loong64': 7.1.2
-      '@typescript/typescript-linux-mips64el': 7.1.2
-      '@typescript/typescript-linux-ppc64': 7.1.2
-      '@typescript/typescript-linux-riscv64': 7.1.2
-      '@typescript/typescript-linux-s390x': 7.1.2
-      '@typescript/typescript-linux-x64': 7.1.2
-      '@typescript/typescript-netbsd-arm64': 7.1.2
-      '@typescript/typescript-netbsd-x64': 7.1.2
-      '@typescript/typescript-openbsd-arm64': 7.1.2
-      '@typescript/typescript-openbsd-x64': 7.1.2
-      '@typescript/typescript-sunos-x64': 7.1.2
-      '@typescript/typescript-win32-arm64': 7.1.2
-      '@typescript/typescript-win32-x64': 7.1.2
+  typescript@5.9.3: {}
 
   undici-types@5.26.5: {}
 

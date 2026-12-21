@@ -23,7 +23,7 @@
     "files": "git ls-files > files.txt 2>/dev/null || find . -type f -not -path './node_modules/*' -not -path './.git/*' | sort > files.txt"
   },
   "devDependencies": {
-    "typescript": "^7.1.2",
+    "typescript": "^5.9.3",
     "vitest": "^5.1.2",
     "turbo": "^2.11.17"
   },

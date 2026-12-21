@@ -16,15 +16,15 @@
     "@kessef/ma-cgnc": "workspace:*",
     "@kessef/ma-edi": "workspace:*",
     "@kessef/ma-payroll": "workspace:*",
-    "hono": "^5.0.3",
+    "hono": "^4.13.27",
     "drizzle-orm": "^0.45.4",
     "zod": "^4.6.7",
-    "@noble/hashes": "^2.5.1",
+    "@noble/hashes": "^1.7.0",
     "@kessef/import-engine": "workspace:*"
   },
   "devDependencies": {
     "wrangler": "^4.176.0",
-    "@cloudflare/workers-types": "^5.20261217.1",
-    "typescript": "^7.1.2"
+    "@cloudflare/workers-types": "^4.20241205.0",
+    "typescript": "^5.9.3"
   }
 }
