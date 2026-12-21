@@ -1,0 +1,31 @@
+.github/workflows/ci.yml
+  s_1a36ac07fd40f3::t_b9f4a43f785f1e 10,14-15
+.github/workflows/deploy.yml
+  s_1a36ac07fd40f3::t_515891a05eeaed 12-14
+apps/api/package.json
+  s_1a36ac07fd40f3::t_0b25b1d9464435 19,22,27-28
+apps/web/package.json
+  s_1a36ac07fd40f3::t_dbd10eabcb587b 30
+package.json
+  s_1a36ac07fd40f3::t_1d749985dd2d50 26
+packages/db/package.json
+  s_1a36ac07fd40f3::t_7ffe5cea33a622 23
+pnpm-lock.yaml
+  s_1a36ac07fd40f3::t_8d2014f13884f6 21-22,48-49,52,54-55,61-62,64-65,119-120,129,132-133,212-214,567-569,1268-1270,1686-1688,1896,1898,2151,2545,2547,2734,3140
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "49ab4e70845de47df3d03f0a1bdf3639da9fa81c",
+  "prompts": {},
+  "sessions": {
+    "s_1a36ac07fd40f3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29ab7-1b07-7490-b874-e0e6b800d2b8",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "dybbuk <jkharchafi@outlook.com>"
+    }
+  }
+}
