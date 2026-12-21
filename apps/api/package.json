@@ -16,7 +16,7 @@
     "@kessef/ma-cgnc": "workspace:*",
     "@kessef/ma-edi": "workspace:*",
     "@kessef/ma-payroll": "workspace:*",
-    "hono": "^4.13.27",
+    "hono": "^5.0.3",
     "drizzle-orm": "^0.45.4",
     "zod": "^4.6.7",
     "@noble/hashes": "^1.7.0",
