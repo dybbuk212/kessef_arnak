@@ -1,0 +1,23 @@
+apps/api/src/env.ts
+  s_1a36ac07fd40f3::t_fe8aaa0578389a 6-7
+DEPLOY.md
+  s_1a36ac07fd40f3::t_d019657953c6fa 7-14
+apps/api/wrangler.toml
+  s_1a36ac07fd40f3::t_fe8aaa0578389a 11-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9a19afebb5a222f9dde7f63a9c0d649bd9ae96cc",
+  "prompts": {},
+  "sessions": {
+    "s_1a36ac07fd40f3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29ab7-1b07-7490-b874-e0e6b800d2b8",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "dybbuk <jkharchafi@outlook.com>"
+    }
+  }
+}
