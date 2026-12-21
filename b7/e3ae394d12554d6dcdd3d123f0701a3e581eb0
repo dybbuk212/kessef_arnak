@@ -1,0 +1,369 @@
+.dev.vars.example
+  s_1a36ac07fd40f3::t_81f4c99e39002d 1-11
+.github/dependabot.yml
+  s_1a36ac07fd40f3::t_fbb7c8c56e9eec 1-16
+.github/workflows/ci.yml
+  s_1a36ac07fd40f3::t_deefd93ddc5a2f 1-18
+.github/workflows/deploy.yml
+  s_1a36ac07fd40f3::t_0ccd81fc4c85a7 1-30
+.gitignore
+  s_1a36ac07fd40f3::t_eeb766d24ee763 1-9
+.nvmrc
+  s_1a36ac07fd40f3::t_b537b3a46247b8 1
+README.md
+  s_1a36ac07fd40f3::t_5cb575875df72a 1-150
+SECURITY.md
+  s_1a36ac07fd40f3::t_5d8c384aed457c 1-31
+apps/api/package.json
+  s_1a36ac07fd40f3::t_f0b53875e8ef34 1-30
+apps/api/src/env.ts
+  s_1a36ac07fd40f3::t_33d46025dbdff1 1-55
+apps/api/src/index.ts
+  s_1a36ac07fd40f3::t_28ba7c821d2e7f 1-156
+apps/api/src/middleware/audit.ts
+  s_1a36ac07fd40f3::t_2e1183b0c0dc08 1-28
+apps/api/src/middleware/auth.ts
+  s_1a36ac07fd40f3::t_07a96db13b7541 1-70
+apps/api/src/middleware/rate-limit.ts
+  s_1a36ac07fd40f3::t_cbf67e85daac89 1-47
+apps/api/src/middleware/tenant-router.ts
+  s_1a36ac07fd40f3::t_01fd0cd74c5d49 1-118
+apps/api/src/queues/edi-consumer.ts
+  s_1a36ac07fd40f3::t_2d41edcc2f2230 1-92
+apps/api/src/queues/import-consumer.ts
+  s_1a36ac07fd40f3::t_5a112619d04c84 1-137
+apps/api/src/routes/accounts.ts
+  s_1a36ac07fd40f3::t_7711e963d502c3 1-23
+apps/api/src/routes/auth.ts
+  s_1a36ac07fd40f3::t_2b828d30ba73bf 1-128
+apps/api/src/routes/bank.ts
+  s_1a36ac07fd40f3::t_eaa3ccc0e6b5c7 1-223
+apps/api/src/routes/edi.ts
+  s_1a36ac07fd40f3::t_71be338f475743 1-53
+apps/api/src/routes/entries.ts
+  s_1a36ac07fd40f3::t_e0157311e72c2e 1-329
+apps/api/src/routes/exercices.ts
+  s_1a36ac07fd40f3::t_6121e14238b953 1-74
+apps/api/src/routes/imports.ts
+  s_1a36ac07fd40f3::t_dfa99bf036b618 1-75
+apps/api/src/routes/invoices.ts
+  s_1a36ac07fd40f3::t_087d599e4d0b58 1-871
+apps/api/src/routes/journals.ts
+  s_1a36ac07fd40f3::t_25deedb9dda658 1-33
+apps/api/src/routes/orgs.ts
+  s_1a36ac07fd40f3::t_17d4345cdb3ec9 1-68
+apps/api/src/routes/payroll.ts
+  s_1a36ac07fd40f3::t_0f44e0949e6900 1-297
+apps/api/src/routes/reports.ts
+  s_1a36ac07fd40f3::t_4fd27528f010ea 1-730
+apps/api/src/routes/treasury.ts
+  s_1a36ac07fd40f3::t_1a678eec4cf3cc 1-83
+apps/api/test/d1-mock.ts
+  s_1a36ac07fd40f3::t_8c7bdb2b235764 1-632
+apps/api/test/round4-fixes.test.ts
+  s_1a36ac07fd40f3::t_9bc59ffeec1266 1-315
+apps/api/test/routes.test.ts
+  s_1a36ac07fd40f3::t_a16d516ef69c1c 1-414
+apps/api/test/security-and-exports.test.ts
+  s_1a36ac07fd40f3::t_0bbabc0036d4cf 1-229
+apps/api/tsconfig.json
+  s_1a36ac07fd40f3::t_4712d6c5627d1e 1-17
+apps/api/wrangler.toml
+  s_1a36ac07fd40f3::t_1cf41eed3ce3c9 1-64
+apps/web/.env.production
+  s_1a36ac07fd40f3::t_55893dfc23cda3 1-4
+apps/web/index.html
+  s_1a36ac07fd40f3::t_b86623ca8e4102 1-15
+apps/web/package.json
+  s_1a36ac07fd40f3::t_20d0b652b9be36 1-33
+apps/web/public/_headers
+  s_1a36ac07fd40f3::t_023248193a3019 1-17
+apps/web/public/_redirects
+  s_1a36ac07fd40f3::t_4ef61d6995e2b3 1
+apps/web/public/favicon.svg
+  s_1a36ac07fd40f3::t_b0bee1fad71e7e 1
+apps/web/public/theme-init.js
+  s_1a36ac07fd40f3::t_0308d519044fb3 1-8
+apps/web/src/App.tsx
+  s_1a36ac07fd40f3::t_9710aa1d5dc08a 1-495
+apps/web/src/components/journal-grid/AccountPicker.tsx
+  s_1a36ac07fd40f3::t_db91016e397186 1-79
+apps/web/src/components/journal-grid/BalanceFooter.tsx
+  s_1a36ac07fd40f3::t_bc5b8a0262caee 1-40
+apps/web/src/components/journal-grid/JournalGrid.tsx
+  s_1a36ac07fd40f3::t_299751cb10c771 1-288
+apps/web/src/components/journal-grid/shortcuts.ts
+  s_1a36ac07fd40f3::t_e23bbb8fbdc2c8 1-19
+apps/web/src/components/layout/AppShell.tsx
+  s_1a36ac07fd40f3::t_bc54f7571acde0 1-317
+apps/web/src/index.css
+  s_1a36ac07fd40f3::t_781977e248e579 1-96
+apps/web/src/lib/api-client.ts
+  s_1a36ac07fd40f3::t_6aac7472c96d7e 1-260
+apps/web/src/lib/api-types.ts
+  s_1a36ac07fd40f3::t_36f11d3bde6fad 1-253
+apps/web/src/lib/demo-data.ts
+  s_1a36ac07fd40f3::t_aa4588480d6945 1-307
+apps/web/src/lib/format-mad.ts
+  s_1a36ac07fd40f3::t_d0cbbbde91f90b 1-8
+apps/web/src/lib/payroll-pdf.ts
+  s_1a36ac07fd40f3::t_f46780368612c6 1-207
+apps/web/src/lib/theme.ts
+  s_1a36ac07fd40f3::t_ccaab281dde311 1-34
+apps/web/src/main.tsx
+  s_1a36ac07fd40f3::t_03808f83b6b7f1 1-10
+apps/web/src/pages/BalancePage.tsx
+  s_1a36ac07fd40f3::t_72c9d3418d0b56 1-377
+apps/web/src/pages/BankReconciliationPage.tsx
+  s_1a36ac07fd40f3::t_988e5e82cf165e 1-349
+apps/web/src/pages/BilanPage.tsx
+  s_1a36ac07fd40f3::t_05e78a9e2d1c23 1-384
+apps/web/src/pages/BulkImportPage.tsx
+  s_1a36ac07fd40f3::t_798b4a44c2453c 1-234
+apps/web/src/pages/ChartOfAccountsPage.tsx
+  s_1a36ac07fd40f3::t_a30f15156dfb7c 1-107
+apps/web/src/pages/DashboardPage.tsx
+  s_1a36ac07fd40f3::t_b33808382abf91 1-324
+apps/web/src/pages/EdiExportsPage.tsx
+  s_1a36ac07fd40f3::t_652374337e9dbc 1-80
+apps/web/src/pages/GrandLivrePage.tsx
+  s_1a36ac07fd40f3::t_d9c6e0b22a6bd2 1-191
+apps/web/src/pages/InvoicesPage.tsx
+  s_1a36ac07fd40f3::t_e45ef1e46a0351 1-666
+apps/web/src/pages/JournalEntryPage.tsx
+  s_1a36ac07fd40f3::t_c6357e54a3db9a 1-92
+apps/web/src/pages/LiassePage.tsx
+  s_1a36ac07fd40f3::t_d11de574a4ee41 1-674
+apps/web/src/pages/LoginPage.tsx
+  s_1a36ac07fd40f3::t_1b67ce94bb7f19 1-144
+apps/web/src/pages/PayrollPage.tsx
+  s_1a36ac07fd40f3::t_3b5f7478aacdfd 1-586
+apps/web/src/pages/SelectOrgPage.tsx
+  s_1a36ac07fd40f3::t_43624648481285 1-286
+apps/web/src/pages/TreasuryPage.tsx
+  s_1a36ac07fd40f3::t_f86959378b902d 1-324
+apps/web/src/vite-env.d.ts
+  s_1a36ac07fd40f3::t_148118b2d4147a 1
+apps/web/tsconfig.json
+  s_1a36ac07fd40f3::t_1f6dc736a9830e 1-34
+apps/web/vite.config.ts
+  s_1a36ac07fd40f3::t_49ca56eaee0150 1-37
+files.txt
+  s_1a36ac07fd40f3::t_4ac32f01889196 1-141
+package.json
+  s_1a36ac07fd40f3::t_337332f4e890a7 1-38
+packages/db/drizzle.control.config.ts
+  s_1a36ac07fd40f3::t_68d1c71d7ec429 1-6
+packages/db/drizzle.tenant.config.ts
+  s_1a36ac07fd40f3::t_521141e5f7cd17 1-6
+packages/db/migrations/control/0000_init_control.sql
+  s_1a36ac07fd40f3::t_276766607eb0a9 1-61
+packages/db/migrations/control/0001_import_jobs.sql
+  s_1a36ac07fd40f3::t_619509168a4529 1-18
+packages/db/migrations/tenant/0000_init_tenant.sql
+  s_1a36ac07fd40f3::t_63f98278e51311 1-80
+packages/db/migrations/tenant/0001_balance_triggers.sql
+  s_1a36ac07fd40f3::t_a436065402d577 1-41
+packages/db/migrations/tenant/0002_bank_reconciliation.sql
+  s_1a36ac07fd40f3::t_5f0b894edefb85 1-33
+packages/db/migrations/tenant/0003_tenant_modules.sql
+  s_1a36ac07fd40f3::t_5cdd7fca14cc70 1-701
+packages/db/package.json
+  s_1a36ac07fd40f3::t_eb08137c465d4f 1-25
+packages/db/src/control/index.ts
+  s_1a36ac07fd40f3::t_8884c771d16bd9 1
+packages/db/src/control/schema.ts
+  s_1a36ac07fd40f3::t_4e0d5c88e52917 1-96
+packages/db/src/index.ts
+  s_1a36ac07fd40f3::t_aa2bb8d325cc6d 1-2
+packages/db/src/tenant/index.ts
+  s_1a36ac07fd40f3::t_421da382e981e0 1
+packages/db/src/tenant/schema.ts
+  s_1a36ac07fd40f3::t_63e6ea0f5f921a 1-149
+packages/db/tsconfig.json
+  s_1a36ac07fd40f3::t_f42449e117309c 1-13
+packages/import-engine/package.json
+  s_1a36ac07fd40f3::t_5226f562898c6c 1-20
+packages/import-engine/src/csv.ts
+  s_1a36ac07fd40f3::t_ad853f5e53c0af 1-75
+packages/import-engine/src/import-rows.ts
+  s_1a36ac07fd40f3::t_551aa80100af29 1-212
+packages/import-engine/src/index.ts
+  s_1a36ac07fd40f3::t_aa6f788d06cefa 1-2
+packages/import-engine/test/import-engine.test.ts
+  s_1a36ac07fd40f3::t_0b3311c30a394e 1-73
+packages/import-engine/tsconfig.json
+  s_1a36ac07fd40f3::t_dc2993765eb87e 1-10
+packages/ledger-engine/package.json
+  s_1a36ac07fd40f3::t_f8ce591446ea08 1-20
+packages/ledger-engine/src/balance.ts
+  s_1a36ac07fd40f3::t_01ec6c582d2665 1-76
+packages/ledger-engine/src/date-shortcuts.ts
+  s_1a36ac07fd40f3::t_8cca1b34f2f209 1-99
+packages/ledger-engine/src/entry-validator.ts
+  s_1a36ac07fd40f3::t_d41be1e6a1d297 1-78
+packages/ledger-engine/src/index.ts
+  s_1a36ac07fd40f3::t_d2643c7cb75481 1-6
+packages/ledger-engine/src/lettrage.ts
+  s_1a36ac07fd40f3::t_6e8a34d66712b4 1-61
+packages/ledger-engine/src/piece-numbering.ts
+  s_1a36ac07fd40f3::t_340145f0f44f04 1-20
+packages/ledger-engine/src/reconciliation.ts
+  s_1a36ac07fd40f3::t_93c6ec8fb0c9f9 1-181
+packages/ledger-engine/test/entry-validator.test.ts
+  s_1a36ac07fd40f3::t_6b6c5542a600f9 1-85
+packages/ledger-engine/test/reconciliation.test.ts
+  s_1a36ac07fd40f3::t_7fac2481040473 1-70
+packages/ledger-engine/tsconfig.json
+  s_1a36ac07fd40f3::t_30e23e7ff99cdc 1-10
+packages/ma-cgnc/package.json
+  s_1a36ac07fd40f3::t_5082bdccb5cbff 1-17
+packages/ma-cgnc/src/accounts-seed.ts
+  s_1a36ac07fd40f3::t_a9a60b7f7e642a 1-222
+packages/ma-cgnc/src/amortissement.ts
+  s_1a36ac07fd40f3::t_306f6d7cf8f3f5 1-311
+packages/ma-cgnc/src/bilan.ts
+  s_1a36ac07fd40f3::t_6eff3ef057b9a1 1-317
+packages/ma-cgnc/src/classify.ts
+  s_1a36ac07fd40f3::t_2a4f06c80b85c5 1-138
+packages/ma-cgnc/src/einvoice.ts
+  s_1a36ac07fd40f3::t_adf945f6dee082 1-101
+packages/ma-cgnc/src/identifiers.ts
+  s_1a36ac07fd40f3::t_3e0bc71c3faa75 1-41
+packages/ma-cgnc/src/index.ts
+  s_1a36ac07fd40f3::t_bac385edabffe8 1-13
+packages/ma-cgnc/src/inventory.ts
+  s_1a36ac07fd40f3::t_1770e5218ea73f 1-78
+packages/ma-cgnc/src/liasse.ts
+  s_1a36ac07fd40f3::t_dbefaae0345ff9 1-383
+packages/ma-cgnc/src/liasse20.ts
+  s_1a36ac07fd40f3::t_f4203561fb7423 1-436
+packages/ma-cgnc/src/receivables.ts
+  s_1a36ac07fd40f3::t_d48e6d35119b74 1-71
+packages/ma-cgnc/src/statements-map.ts
+  s_1a36ac07fd40f3::t_95d6cf16a1f84b 1-112
+packages/ma-cgnc/src/validations.ts
+  s_1a36ac07fd40f3::t_72c38a96ef3193 1-185
+packages/ma-cgnc/src/vat-rates.ts
+  s_1a36ac07fd40f3::t_26fd5e0bd618f6 1-58
+packages/ma-cgnc/test/audit-balance.test.ts
+  s_1a36ac07fd40f3::t_e139ac392d6e12 1-43
+packages/ma-cgnc/test/bilan-amortissement.test.ts
+  s_1a36ac07fd40f3::t_271792b4b5d958 1-128
+packages/ma-cgnc/test/cgnc.test.ts
+  s_1a36ac07fd40f3::t_fa0e6b343044c3 1-65
+packages/ma-cgnc/test/classify.test.ts
+  s_1a36ac07fd40f3::t_595f6c085c6591 1-66
+packages/ma-cgnc/test/einvoice.test.ts
+  s_1a36ac07fd40f3::t_5bd681d2de72bc 1-82
+packages/ma-cgnc/test/inventory-receivables.test.ts
+  s_1a36ac07fd40f3::t_1350f3b5739a64 1-58
+packages/ma-cgnc/test/liasse.test.ts
+  s_1a36ac07fd40f3::t_f42e223e1d4817 1-76
+packages/ma-cgnc/test/liasse20.test.ts
+  s_1a36ac07fd40f3::t_18a87c3b0ca4bb 1-103
+packages/ma-cgnc/test/validations.test.ts
+  s_1a36ac07fd40f3::t_9e113693947fb7 1-114
+packages/ma-cgnc/tsconfig.json
+  s_1a36ac07fd40f3::t_5aee431bccb01d 1-10
+packages/ma-edi/package.json
+  s_1a36ac07fd40f3::t_0492ec3fd2b645 1-17
+packages/ma-edi/src/index.ts
+  s_1a36ac07fd40f3::t_dcdb084db96f8b 1-4
+packages/ma-edi/src/period.ts
+  s_1a36ac07fd40f3::t_a862930ee564c3 1-47
+packages/ma-edi/src/simpl-is.ts
+  s_1a36ac07fd40f3::t_391a8984416401 1-56
+packages/ma-edi/src/simpl-tva.ts
+  s_1a36ac07fd40f3::t_534bd29f04acb3 1-62
+packages/ma-edi/src/xml-escape.ts
+  s_1a36ac07fd40f3::t_57e6f647b40190 1-16
+packages/ma-edi/test/edi.test.ts
+  s_1a36ac07fd40f3::t_61dc1639ed315d 1-43
+packages/ma-edi/tsconfig.json
+  s_1a36ac07fd40f3::t_d0639c1a772fb0 1-10
+packages/ma-payroll/package.json
+  s_1a36ac07fd40f3::t_5b83d0ff8f68d9 1-17
+packages/ma-payroll/src/etat9421.ts
+  s_1a36ac07fd40f3::t_279f4a07232be9 1-78
+packages/ma-payroll/src/index.ts
+  s_1a36ac07fd40f3::t_bb91a9dccede78 1-4
+packages/ma-payroll/src/parametres.ts
+  s_1a36ac07fd40f3::t_40e8bd5ddb6020 1-62
+packages/ma-payroll/src/payroll.ts
+  s_1a36ac07fd40f3::t_50df2b459b550a 1-178
+packages/ma-payroll/src/primes-catalog.ts
+  s_1a36ac07fd40f3::t_8c298f43e2c827 1-111
+packages/ma-payroll/test/etat9421.test.ts
+  s_1a36ac07fd40f3::t_dff9b5f29d1f73 1-54
+packages/ma-payroll/test/parametres.test.ts
+  s_1a36ac07fd40f3::t_08d57f05a9cd8e 1-33
+packages/ma-payroll/test/payroll.test.ts
+  s_1a36ac07fd40f3::t_e88c59add2cb35 1-68
+packages/ma-payroll/tsconfig.json
+  s_1a36ac07fd40f3::t_37243fefde71fe 1-10
+packages/ui/package.json
+  s_1a36ac07fd40f3::t_cb31866dd9cbfa 1-26
+packages/ui/src/Button.tsx
+  s_1a36ac07fd40f3::t_9d2dee230a51fb 1-15
+packages/ui/src/Input.tsx
+  s_1a36ac07fd40f3::t_b420a6fe42d501 1-10
+packages/ui/src/index.ts
+  s_1a36ac07fd40f3::t_35861b970e6e52 1-2
+packages/ui/tsconfig.json
+  s_1a36ac07fd40f3::t_b4ac492ba6587c 1-15
+pnpm-lock.yaml
+  s_1a36ac07fd40f3::t_2920755930b40a 1-3284
+pnpm-workspace.yaml
+  s_1a36ac07fd40f3::t_eed6a33a4b74b5 1-3
+scripts/migrate-tenants.ts
+  s_1a36ac07fd40f3::t_827e63a4f6b88a 1-52
+scripts/provision-tenant-d1.ts
+  s_1a36ac07fd40f3::t_7339b20128473c 1-167
+sql/console/01-control.sql
+  s_1a36ac07fd40f3::t_00bee3c3ee906b 1-82
+sql/console/02-tenant-ledger.sql
+  s_1a36ac07fd40f3::t_e074c3095a1a54 1-83
+sql/console/03-triggers.sql
+  s_1a36ac07fd40f3::t_2af38c05fea889 1-44
+sql/console/04-bank.sql
+  s_1a36ac07fd40f3::t_1e09daa08714a6 1-36
+sql/console/05-seed.sql
+  s_1a36ac07fd40f3::t_876e5472cef53e 1-128
+sql/console/06-verify.sql
+  s_1a36ac07fd40f3::t_57c4b9ffd14059 1-8
+sql/console/07-validations.sql
+  s_1a36ac07fd40f3::t_fffedfdcb6cd8b 1-64
+sql/console/08-2026-fiscal-update.sql
+  s_1a36ac07fd40f3::t_a03efc8547d83f 1-279
+sql/console/09-modules-complets.sql
+  s_1a36ac07fd40f3::t_8428dc702b767e 1-344
+sql/console/10-cash-triggers-fix.sql
+  s_1a36ac07fd40f3::t_1b8e5784c76a88 1-71
+sql/console/11-stamp-duty-account.sql
+  s_1a36ac07fd40f3::t_b6b6a97e829555 1-7
+sql/console/12-fix-org-onboarding.sql
+  s_1a36ac07fd40f3::t_0024582d003691 1-91
+sql/kessef-full-setup.sql
+  s_1a36ac07fd40f3::t_b397d96d2e2b1b 1-1105
+tsconfig.base.json
+  s_1a36ac07fd40f3::t_a3aa39e6c10936 1-24
+turbo.json
+  s_1a36ac07fd40f3::t_3c51d40edae77f 1-29
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b7e3ae394d12554d6dcdd3d123f0701a3e581eb0",
+  "prompts": {},
+  "sessions": {
+    "s_1a36ac07fd40f3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29ab7-1b07-7490-b874-e0e6b800d2b8",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "dybbuk <jkharchafi@outlook.com>"
+    }
+  }
+}
