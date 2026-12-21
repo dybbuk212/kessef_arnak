@@ -4,6 +4,14 @@
 
 `apps/api` is the only deployable Worker. It handles Hono `/api/*`, Queue consumers and the web app static assets from `apps/web/dist`. R2 stores company-prefixed files, KV caches tenant routing, and D1 stores the control plane and company books. The current Wrangler file retains the existing shared D1 bootstrap IDs for compatibility; production multi-company routing requires a separate D1 binding per company and matching `organizations.d1_binding_name` values.
 
+Workers AI and Vectorize are bound as `AI` and `VECTORIZE`. Before deployment, create the 1024-dimension cosine index once in the target Cloudflare account:
+
+```sh
+pnpm --filter @kessef/api exec wrangler vectorize create kessef-semantic --dimensions=1024 --metric=cosine
+```
+
+That command creates a remote Cloudflare resource; it was not run. The configured model is `@cf/baai/bge-m3`. Vector queries must use the active organization ID as the Vectorize namespace. The bindings are optional in application code, so the app can fall back to deterministic SQL/rule matching when AI or Vectorize is unavailable. AI inference runs on Cloudflare even during local development and can incur usage charges.
+
 ## Local setup
 
 ```sh

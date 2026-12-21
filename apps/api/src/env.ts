@@ -3,6 +3,8 @@ export type OrgRole = "owner" | "accountant" | "fiduciaire" | "viewer";
 export type AppEnv = {
   Bindings: {
     ASSETS?: { fetch(request: Request): Promise<Response> };
+    AI?: Ai;
+    VECTORIZE?: VectorizeIndex;
     CONTROL_DB: D1Database;
     TENANT_CACHE: KVNamespace;
     FILES_BUCKET: R2Bucket;
