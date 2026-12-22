@@ -1,0 +1,61 @@
+apps/api/src/routes/treasury.ts
+  s_1a36ac07fd40f3::t_0913269e0e084d 5
+packages/reconciliation/src/index.ts
+  s_1a36ac07fd40f3::t_b0aa3483e707d3 1-5
+packages/reconciliation/src/three-way.ts
+  s_1a36ac07fd40f3::t_b0aa3483e707d3 1-46
+packages/db/migrations/tenant/0006_hypermarket_reconciliation.sql
+  s_1a36ac07fd40f3::t_5ecb8a3d9d7f4e 1-17,20-125
+  s_1a36ac07fd40f3::t_4e07ec2f84e739 18-19
+packages/reconciliation/src/settlement.ts
+  s_1a36ac07fd40f3::t_b0aa3483e707d3 1-54
+packages/reconciliation/test/commerce-reconciliation.test.ts
+  s_1a36ac07fd40f3::t_eb9ee5e50d7a9a 1-55
+apps/web/package.json
+  s_1a36ac07fd40f3::t_0913269e0e084d 15
+packages/reconciliation/tsconfig.json
+  s_1a36ac07fd40f3::t_b0aa3483e707d3 1-5
+apps/api/src/routes/bank.ts
+  s_1a36ac07fd40f3::t_0913269e0e084d 12-13
+apps/api/package.json
+  s_1a36ac07fd40f3::t_0913269e0e084d 16
+packages/reconciliation/src/stock.ts
+  s_1a36ac07fd40f3::t_61f2f328e4cc96 43-46,57,69,75,78,81,83-84
+  s_1a36ac07fd40f3::t_6ad3d13f8b6f8c 32-33,37-38,59,63-64,86-90,92-96,102,104-105,107,109-110
+  s_1a36ac07fd40f3::t_b0aa3483e707d3 1-13,15-31,34-36,39-42,47-56,58,60-62,65-68,70-74,77,79-80,82,85,91,97-101,103,106,108,111-114
+  s_1a36ac07fd40f3::t_eb9ee5e50d7a9a 14,76
+apps/web/src/pages/TreasuryPage.tsx
+  s_1a36ac07fd40f3::t_0913269e0e084d 2-3
+packages/reconciliation/package.json
+  s_1a36ac07fd40f3::t_b0aa3483e707d3 1-15
+packages/reconciliation/test/bank.test.ts
+  s_1a36ac07fd40f3::t_eb9ee5e50d7a9a 1-70
+apps/api/src/routes/commerce.ts
+  s_1a36ac07fd40f3::t_49a6685fd5d559 1-156
+apps/web/src/pages/BankReconciliationPage.tsx
+  s_1a36ac07fd40f3::t_0913269e0e084d 2,4,6
+docs/MERGE_INVENTORY.md
+  s_1a36ac07fd40f3::t_8009ad7e26e3c4 40
+packages/reconciliation/src/cash.ts
+  s_1a36ac07fd40f3::t_b0aa3483e707d3 1-34
+README.md
+  s_1a36ac07fd40f3::t_8009ad7e26e3c4 138-146
+apps/api/src/index.ts
+  s_1a36ac07fd40f3::t_cdec62dd8b7826 23,83,121-122
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4b7b4201fdbe40fc6ca8da97cb4eb8aa719a711e",
+  "prompts": {},
+  "sessions": {
+    "s_1a36ac07fd40f3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29ab7-1b07-7490-b874-e0e6b800d2b8",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "dybbuk212 <jkharchafi@outlook.com>"
+    }
+  }
+}
