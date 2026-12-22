@@ -373,7 +373,22 @@ export default function App() {
   }, []);
 
   /** Contrepassation: posted entries are immutable — create the mirror entry. */
-  const reverseEntry = useCallback((id: string) => {
+  const reverseEntry = useCallback(async (id: string) => {
+    if (hasRealApi) {
+      const reason = window.prompt("Motif obligatoire de la contrepassation :")?.trim();
+      if (!reason) return;
+      try {
+        await apiJson(`/api/ledger/entries/${encodeURIComponent(id)}/reverse`, {
+          method: "POST",
+          body: JSON.stringify({ reason }),
+        });
+        await hydrate();
+        setSyncError(null);
+      } catch (err) {
+        setSyncError(err instanceof Error ? err.message : "Contrepassation non enregistrée côté serveur.");
+      }
+      return;
+    }
     setEntries((prev) => {
       const original = prev.find((e) => e.id === id);
       if (!original || original.status !== "posted") return prev;
@@ -404,7 +419,7 @@ export default function App() {
       };
       return [...prev, reversal];
     });
-  }, []);
+  }, [hydrate]);
 
   if (booting) {
     return (

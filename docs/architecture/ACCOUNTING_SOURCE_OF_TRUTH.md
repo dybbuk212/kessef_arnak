@@ -9,7 +9,7 @@ Kessef's tenant D1 schema plus `packages/ledger-engine` is the sole target accou
 - Kessef owns accounts, journals, fiscal years, entries and lines in tenant migrations.
 - `packages/ledger-engine` provides shared pure validation, balances, numbering and lettrage functions.
 - `apps/api/src/routes/entries.ts` validates tenant period/journal/accounts and uses a D1 batch plus database triggers for write integrity.
-- The create-entry API currently accepts `postImmediately` with a default of `true`. This remains a general accounting behavior to review; operational commerce events must explicitly create `draft` records and cannot invoke posting directly.
+- The implementation branch changes the create-entry default to `postImmediately: false`. Explicit posting through that endpoint remains available to an authenticated accounting role; operational integrations must omit the flag and use the separate role-protected post action for human approval.
 - Posted-entry immutability and reversal rules exist in SQL/API. Any imported legacy posted transaction must preserve its original reference and go through a separately rehearsed conversion.
 - Existing reports calculate from Kessef entry lines; no Enterprise balances are authoritative.
 

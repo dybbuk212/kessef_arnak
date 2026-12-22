@@ -31,9 +31,13 @@ const createEntrySchema = z.object({
   pieceNumber: z.string().trim().min(1).max(32).optional(),
   reference: z.string().trim().max(80).optional(),
   attachmentR2Key: z.string().trim().max(255).optional(),
-  postImmediately: z.boolean().default(true),
+  // Explicit true is reserved for a user-authorized accounting action. All
+  // callers that omit this field, including operational integrations, save drafts.
+  postImmediately: z.boolean().default(false),
   lines: z.array(lineInputSchema).min(2),
 });
+
+export { createEntrySchema };
 
 const listQuerySchema = z.object({
   fiscalYearId: z.string().min(1).optional(),
@@ -46,7 +50,8 @@ const listQuerySchema = z.object({
   offset: z.coerce.number().int().min(0).default(0),
 });
 
-const reverseEntrySchema = z.object({
+export const reverseEntrySchema = z.object({
+  reason: z.string().trim().min(3).max(240),
   entryDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   labelPrefix: z.string().trim().min(1).max(60).default("Contrepassation"),
 });
@@ -266,6 +271,18 @@ entriesRoute.post("/:id/reverse", requireRole("owner", "accountant", "fiduciaire
   const userId = c.get("userId");
   const db = drizzle(c.get("tenantDb"));
 
+  // A retry (including one racing the first request) returns the same reversal.
+  const [existingReversal] = await db.select().from(journalEntries)
+    .where(eq(journalEntries.reversesEntryId, originalId)).limit(1);
+  if (existingReversal) return c.json({
+    id: existingReversal.id,
+    pieceNumber: existingReversal.pieceNumber,
+    reversedEntryId: originalId,
+    status: existingReversal.status,
+    duplicate: true,
+    auditHash: existingReversal.auditHash,
+  }, 200);
+
   const [original] = await db.select().from(journalEntries).where(eq(journalEntries.id, originalId)).limit(1);
   if (!original || original.status !== "posted")
     return c.json({ code: "ENTRY_NOT_REVERSIBLE", message: "Only posted entries can be reversed." }, 409);
@@ -287,14 +304,15 @@ entriesRoute.post("/:id/reverse", requireRole("owner", "accountant", "fiduciaire
     debitCentimes: l.creditCentimes, creditCentimes: l.debitCentimes,
     lettrageCode: null, vatCode: l.vatCode, dueDate: l.dueDate,
   }));
-  const auditHash = await computeAuditHash(JSON.stringify({ reversalId, reverses: original.pieceNumber, pieceNumber, entryDate, reversedLines }));
+  const auditHash = await computeAuditHash(JSON.stringify({ reversalId, reverses: original.pieceNumber, reason: parsed.data.reason, pieceNumber, entryDate, reversedLines }));
 
   try {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     await (db as any).batch([
       db.insert(journalEntries).values({
         id: reversalId, fiscalYearId: original.fiscalYearId, journalId: original.journalId, pieceNumber,
-        entryDate, reference: `REV:${original.pieceNumber}`, attachmentR2Key: null,
+        entryDate, reference: `REV:${original.pieceNumber} | ${parsed.data.reason}`.slice(0, 80), attachmentR2Key: null,
+        reversesEntryId: originalId,
         status: "draft", postedAt: null, postedByUserId: null, auditHash: null, createdAt: now,
       }),
       ...reversedLines.map((line) => db.insert(entryLines).values(line)),
@@ -305,8 +323,16 @@ entriesRoute.post("/:id/reverse", requireRole("owner", "accountant", "fiduciaire
         .set({ status: "posted", postedAt: now, postedByUserId: userId, auditHash })
         .where(eq(journalEntries.id, reversalId)),
     ]);
-    return c.json({ id: reversalId, pieceNumber, reversedEntryId: originalId, status: "posted", auditHash }, 201);
+    return c.json({ id: reversalId, pieceNumber, reversedEntryId: originalId, status: "posted", duplicate: false, auditHash }, 201);
   } catch (err) {
+    // The unique DB index is the concurrency arbiter. If another request won,
+    // return its durable result rather than creating or reporting a second one.
+    const [winner] = await db.select().from(journalEntries)
+      .where(eq(journalEntries.reversesEntryId, originalId)).limit(1);
+    if (winner) return c.json({
+      id: winner.id, pieceNumber: winner.pieceNumber, reversedEntryId: originalId,
+      status: winner.status, duplicate: true, auditHash: winner.auditHash,
+    }, 200);
     const mapped = mapSqliteError(err);
     return c.json({ code: mapped.code, message: mapped.message }, mapped.status);
   }

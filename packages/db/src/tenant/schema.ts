@@ -67,6 +67,7 @@ export const journalEntries = sqliteTable(
     entryDate: text("entry_date").notNull(), // ISO YYYY-MM-DD (UI accepts JJMM)
     reference: text("reference"),
     attachmentR2Key: text("attachment_r2_key"),
+    reversesEntryId: text("reverses_entry_id"),
     status: text("status", { enum: ["draft", "posted"] }).notNull().default("draft"),
     postedAt: integer("posted_at"),
     postedByUserId: text("posted_by_user_id"),
@@ -77,6 +78,7 @@ export const journalEntries = sqliteTable(
     uniqueIndex("uq_journal_piece").on(t.fiscalYearId, t.journalId, t.pieceNumber),
     index("idx_entries_date").on(t.entryDate),
     index("idx_entries_status").on(t.status),
+    uniqueIndex("uq_journal_entry_reversal").on(t.reversesEntryId),
   ],
 );
 

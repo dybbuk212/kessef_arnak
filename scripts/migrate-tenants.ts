@@ -1,7 +1,9 @@
 /**
  * Apply tenant migrations to every tenant D1 database listed in CONTROL_DB.
  * Run from the monorepo root:
- *   npx tsx scripts/migrate-tenants.ts [--local] [--env staging]
+ *   npx tsx scripts/migrate-tenants.ts                         # dry-run plan only
+ *   npx tsx scripts/migrate-tenants.ts --apply --local
+ *   npx tsx scripts/migrate-tenants.ts --apply --remote --confirm-remote --env staging
  * Reads organizations.d1_binding_name / database_name from wrangler.toml via
  * `wrangler d1 migrations apply <db> --remote` per binding found there.
  * (Tenants are discovered from apps/api/wrangler.toml — the source of truth
@@ -20,6 +22,9 @@ function main(): void {
   const { values } = parseArgs({
     options: {
       local: { type: "boolean", default: false },
+      remote: { type: "boolean", default: false },
+      apply: { type: "boolean", default: false },
+      "confirm-remote": { type: "boolean", default: false },
       env: { type: "string" },
     },
   });
@@ -37,16 +42,22 @@ function main(): void {
     return;
   }
 
+  if (values.local && values.remote) throw new Error("Choose one migration mode: --local or --remote.");
+  if (values.apply && !values.local && !values.remote) throw new Error("--apply requires an explicit --local or --remote mode.");
+  if (values["confirm-remote"] && !values.remote) throw new Error("--confirm-remote requires --remote.");
+  if (values.remote && !values["confirm-remote"]) throw new Error("Remote migration is blocked without --confirm-remote.");
   const modeFlags = [values.local ? "--local" : "--remote", ...(values.env ? ["--env", values.env] : [])];
   for (const t of tenants) {
-    console.log(`\n== ${t.binding} (${t.databaseName}) ==`);
+    console.log(`\n${values.apply ? "== APPLY" : "DRY RUN"} ${t.binding} (${t.databaseName}) ==`);
+    if (!values.apply) continue;
     runWrangler([
       "d1", "migrations", "apply", t.databaseName,
       "--config", resolve("apps/api/wrangler.toml"),
       ...modeFlags,
     ]);
   }
-  console.log(`\nMigrated ${tenants.length} tenant database(s).`);
+  if (values.apply) console.log(`\nMigration command completed for ${tenants.length} tenant database(s).`);
+  else console.log(`\nNo database changed. Add --apply with an explicit mode to execute.`);
 }
 
 main();

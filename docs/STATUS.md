@@ -9,6 +9,11 @@ Status as of 2026-12-22. `DONE` means the listed behavior exists and has a local
 | Client cannot choose tenant D1 binding or database ID | PARTIAL | `apps/api/src/routes/orgs.ts`; server currently supports only `TENANT_DB_001`, with onboarding off by default |
 | One dedicated D1 per company | MISSING | Current Wrangler config maps `CONTROL_DB` and `TENANT_DB_001` to the same database ID; no safe tenant registry/provisioner |
 | Owner-only company status changes | DONE | `apps/api/src/routes/orgs.ts` checks owner membership before update |
+| Entry creation defaults to DRAFT | DONE | `apps/api/src/routes/entries.ts`; `apps/api/test/accounting-idempotency.test.ts` |
+| Single full reversal per posted entry | PARTIAL | `0007_accounting_idempotency.sql` unique relationship and retry lookup; in-memory migration constraint check passed, route concurrency test remains |
+| POS same-key payload conflict protection | DONE | `apps/api/src/routes/commerce.ts`; API test covers same and changed payload |
+| Tenant migration safe default | PARTIAL | `scripts/migrate-tenants.ts` defaults to dry-run; remote requires `--remote --confirm-remote --apply` |
+| Tenant provisioning safe default | PARTIAL | `scripts/provision-tenant-d1.ts` requires explicit `--local` or `--remote --confirm-remote`; provisioning still needs rehearsal and static-binding automation |
 | Lettrage atomic counter and one-to-one match integrity | DONE | `packages/ledger-engine`, control and tenant migration triggers; existing tests |
 | Store/register/product and POS Z-close APIs plus shared ERP commerce view | PARTIAL | `apps/api/src/routes/commerce.ts`, `apps/web/src/pages/CommercePage.tsx`; no write screens or complete accounting workflow |
 | Purchases, receipts and stock movements | MISSING | Purchasing tables exist; no complete API and UI workflow |

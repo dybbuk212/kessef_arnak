@@ -14,6 +14,9 @@ importers:
 
   .:
     devDependencies:
+      tsx:
+        specifier: ^4.23.16
+        version: 4.23.16
       turbo:
         specifier: ^2.11.17
         version: 2.11.17
@@ -35,9 +38,6 @@ importers:
       '@kessef/ledger-engine':
         specifier: workspace:*
         version: link:../../packages/ledger-engine
-      '@kessef/reconciliation':
-        specifier: workspace:*
-        version: link:../../packages/reconciliation
       '@kessef/ma-cgnc':
         specifier: workspace:*
         version: link:../../packages/ma-cgnc
@@ -47,6 +47,9 @@ importers:
       '@kessef/ma-payroll':
         specifier: workspace:*
         version: link:../../packages/ma-payroll
+      '@kessef/reconciliation':
+        specifier: workspace:*
+        version: link:../../packages/reconciliation
       '@noble/hashes':
         specifier: ^1.7.0
         version: 1.8.2
@@ -78,9 +81,6 @@ importers:
       '@kessef/ledger-engine':
         specifier: file:../../packages/ledger-engine
         version: link:../../packages/ledger-engine
-      '@kessef/reconciliation':
-        specifier: workspace:*
-        version: link:../../packages/reconciliation
       '@kessef/ma-cgnc':
         specifier: file:../../packages/ma-cgnc
         version: link:../../packages/ma-cgnc
@@ -90,6 +90,9 @@ importers:
       '@kessef/ma-payroll':
         specifier: workspace:^
         version: link:../../packages/ma-payroll
+      '@kessef/reconciliation':
+        specifier: workspace:*
+        version: link:../../packages/reconciliation
       exceljs:
         specifier: ^4.4.0
         version: 4.4.0
@@ -150,17 +153,17 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))
 
-  packages/reconciliation:
-    devDependencies:
-      vitest:
-        specifier: ^5.1.2
-        version: 5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))
-
   packages/ma-cgnc: {}
 
   packages/ma-edi: {}
 
   packages/ma-payroll: {}
+
+  packages/reconciliation:
+    devDependencies:
+      vitest:
+        specifier: ^5.1.2
+        version: 5.1.2(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16))
 
   packages/ui:
     dependencies:
@@ -3138,7 +3141,6 @@ snapshots:
       esbuild: 0.28.2
     optionalDependencies:
       fsevents: 2.3.3
-    optional: true
 
   turbo@2.11.17:
     optionalDependencies:
