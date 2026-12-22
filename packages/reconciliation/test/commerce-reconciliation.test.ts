@@ -52,4 +52,25 @@ describe("commercial reconciliation", () => {
     expect(result[0].valueDifferenceCentimes).toBe(100);
     expect(result[0].missingJournalSourceIds).toEqual(["sale-1"]);
   });
+
+  it("values a count at current CUMP including later receipts", () => {
+    const result = reconcileStockToBooks({
+      opening: [{ productId: "p2", warehouseId: "w1", quantityMilli: 0, cumpCentimesPerUnit: 0, ledgerValueCentimes: 0 }],
+      movements: [{ productId: "p2", warehouseId: "w1", quantityMilli: 10_000, valueCentimes: 100_000, ledgerDeltaCentimes: 100_000, sourceId: "receipt-1", journalLineId: "line-1" }],
+      counts: [{ productId: "p2", warehouseId: "w1", quantityMilli: 10_000 }],
+    });
+    expect(result[0].physicalValueCentimes).toBe(100_000);
+    expect(result[0].status).toBe("ready_for_review");
+  });
+
+  it("flags a physical valuation gap even when quantities match", () => {
+    const result = reconcileStockToBooks({
+      opening: [{ productId: "p3", warehouseId: "w1", quantityMilli: 10_000, cumpCentimesPerUnit: 1_000, ledgerValueCentimes: 10_000 }],
+      movements: [], counts: [{ productId: "p3", warehouseId: "w1", quantityMilli: 9_000 }],
+    });
+    expect(result[0].physicalValueCentimes).toBe(9_000);
+    expect(result[0].status).toBe("exception");
+    expect(result[0].reasons).toContain("Physical quantity differs from theoretical stock");
+    expect(result[0].reasons).toContain("Physical stock value differs from theoretical stock value");
+  });
 });

@@ -13,6 +13,9 @@ export type AppEnv = {
     ALLOWED_ORIGINS: string; // comma-separated, e.g. "https://kessef.ma,http://localhost:5173"
     SESSION_COOKIE_NAME?: string;
     COOKIE_DOMAIN?: string; // e.g. ".nexoria.my" (optional)
+    ALLOW_REGISTRATION?: string; // closed unless explicitly set to "true"
+    ALLOW_ORG_CREATION?: string; // closed until unique tenant D1 bindings are provisioned
+    TENANT_DB_001_ID?: string; // provisioned Cloudflare D1 ID; never accepted from clients
     [bindingName: string]: unknown; // TENANT_DB_001, TENANT_DB_002, ...
   };
   Variables: {

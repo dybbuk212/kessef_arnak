@@ -66,6 +66,8 @@ async function issueSession(c: any, userId: string) {
 }
 
 authRoute.post("/register", authGuard, async (c) => {
+  if (c.env.ALLOW_REGISTRATION !== "true")
+    return c.json({ code: "REGISTRATION_CLOSED", message: "Public registration is currently closed." }, 403);
   const body = await c.req.json().catch(() => ({}));
   const email = String(body.email ?? "").trim().toLowerCase();
   const password = String(body.password ?? "");

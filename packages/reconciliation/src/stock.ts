@@ -41,8 +41,22 @@ export type StockBookLine = {
 const keyOf = (x: { productId: string; warehouseId: string }) => `${x.productId}\u0000${x.warehouseId}`;
 const safe = (n: number) => Number.isSafeInteger(n);
 const roundMilli = (milli: number, centsPerUnit: number) => {
-  const amount = milli * centsPerUnit;
-  return amount >= 0 ? Math.floor((amount + 500) / 1000) : -Math.floor((-amount + 500) / 1000);
+  if (!safe(milli) || !safe(centsPerUnit)) throw new Error("Stock quantities and values must be safe integers.");
+  const amount = BigInt(milli) * BigInt(centsPerUnit);
+  const rounded = amount >= 0n ? (amount + 500n) / 1000n : -((-amount + 500n) / 1000n);
+  const value = Number(rounded);
+  if (!Number.isSafeInteger(value)) throw new Error("Stock valuation exceeds safe integer centimes.");
+  return value;
+};
+
+const currentCump = (valueCentimes: number, quantityMilli: number) => {
+  if (quantityMilli <= 0) return 0;
+  const scaled = BigInt(valueCentimes) * 1000n;
+  const quantity = BigInt(quantityMilli);
+  const rounded = scaled >= 0n ? (scaled + quantity / 2n) / quantity : -((-scaled + quantity / 2n) / quantity);
+  const result = Number(rounded);
+  if (!Number.isSafeInteger(result)) throw new Error("Current CUMP exceeds safe integer centimes per unit.");
+  return result;
 };
 
 /**
@@ -84,7 +98,7 @@ export function reconcileStockToBooks(input: {
       + movements.reduce((s, m) => s + (m.ledgerDeltaCentimes ?? 0), 0);
     const physicalQuantityMilli = count?.quantityMilli ?? null;
     const physicalValueCentimes = physicalQuantityMilli === null ? null
-      : roundMilli(physicalQuantityMilli, opening?.cumpCentimesPerUnit ?? 0);
+      : roundMilli(physicalQuantityMilli, currentCump(theoreticalValueCentimes, theoreticalQuantityMilli));
     const quantityDifferenceMilli = physicalQuantityMilli === null ? null : physicalQuantityMilli - theoreticalQuantityMilli;
     const valueDifferenceCentimes = ledgerValueCentimes - theoreticalValueCentimes;
     const physicalValueDifferenceCentimes = physicalValueCentimes === null ? null : physicalValueCentimes - theoreticalValueCentimes;
@@ -93,6 +107,8 @@ export function reconcileStockToBooks(input: {
     if (physicalQuantityMilli === null) reasons.push("Validated physical count is missing");
     else if (Math.abs(quantityDifferenceMilli!) > qtyTolerance) reasons.push("Physical quantity differs from theoretical stock");
     if (Math.abs(valueDifferenceCentimes) > tolerance) reasons.push("Stock valuation differs from the 3111 book balance");
+    if (physicalValueDifferenceCentimes !== null && Math.abs(physicalValueDifferenceCentimes) > tolerance)
+      reasons.push("Physical stock value differs from theoretical stock value");
     if (missingJournalSourceIds.length) reasons.push("One or more stock movements have no linked journal line");
     results.push({
       productId: sample.productId,
