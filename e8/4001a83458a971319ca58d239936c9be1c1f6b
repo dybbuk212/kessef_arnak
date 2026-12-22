@@ -1,0 +1,36 @@
+apps/api/src/env.ts
+  s_1a36ac07fd40f3::t_6466736fff13ed 18
+  s_1a36ac07fd40f3::t_0f257124a0826d 16-17
+apps/api/wrangler.toml
+  s_1a36ac07fd40f3::t_0f257124a0826d 17-18
+apps/api/src/routes/auth.ts
+  s_1a36ac07fd40f3::t_0f257124a0826d 69-70
+.github/workflows/ci.yml
+  s_1a36ac07fd40f3::t_0f257124a0826d 18
+packages/reconciliation/test/commerce-reconciliation.test.ts
+  s_1a36ac07fd40f3::t_0e6960aeb9a29e 55-75
+docs/STATUS.md
+  s_1a36ac07fd40f3::t_0e6960aeb9a29e 1-27
+apps/api/src/routes/orgs.ts
+  s_1a36ac07fd40f3::t_0f257124a0826d 28-29,38-39,45-48,50-51
+  s_1a36ac07fd40f3::t_6466736fff13ed 30,32,49,59
+  s_1a36ac07fd40f3::t_0e6960aeb9a29e 31
+packages/reconciliation/src/stock.ts
+  s_1a36ac07fd40f3::t_bb0fe12572de6e 44-59,101,110-111
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e84001a83458a971319ca58d239936c9be1c1f6b",
+  "prompts": {},
+  "sessions": {
+    "s_1a36ac07fd40f3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29ab7-1b07-7490-b874-e0e6b800d2b8",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "dybbuk212 <jkharchafi@outlook.com>"
+    }
+  }
+}
