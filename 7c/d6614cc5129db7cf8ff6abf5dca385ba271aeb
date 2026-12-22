@@ -1,0 +1,47 @@
+docs/architecture/TENANT_DATABASE_ARCHITECTURE.md
+  s_1a36ac07fd40f3::t_d6fc6278c8ae1d 1-29
+docs/architecture/MONOREPO_TARGET_TREE.md
+  s_1a36ac07fd40f3::t_d6fc6278c8ae1d 1-33
+docs/architecture/PRODUCTION_READINESS_REPORT.md
+  s_1a36ac07fd40f3::t_d6fc6278c8ae1d 1-18
+docs/architecture/MOROCCO_CGNC_COMPLIANCE_MAP.md
+  s_1a36ac07fd40f3::t_d6fc6278c8ae1d 1-15
+docs/architecture/ROLLBACK_AND_RECOVERY_PLAN.md
+  s_1a36ac07fd40f3::t_d6fc6278c8ae1d 1-18
+docs/architecture/CURRENT_ARCHITECTURE.md
+  s_1a36ac07fd40f3::t_d6fc6278c8ae1d 1-31
+docs/architecture/DUPLICATE_FINANCIAL_RECORDS_REPORT.md
+  s_1a36ac07fd40f3::t_d6fc6278c8ae1d 1-15
+docs/architecture/DATABASE_DUPLICATION_AUDIT.md
+  s_1a36ac07fd40f3::t_d6fc6278c8ae1d 1-36
+docs/architecture/MIGRATION_AND_RECONCILIATION_PLAN.md
+  s_1a36ac07fd40f3::t_d6fc6278c8ae1d 1-32
+docs/architecture/TESTING_AND_ACCEPTANCE_REPORT.md
+  s_1a36ac07fd40f3::t_d6fc6278c8ae1d 1-22
+docs/architecture/BIDIRECTIONAL_SYNC_SPECIFICATION.md
+  s_1a36ac07fd40f3::t_d6fc6278c8ae1d 1-19
+docs/architecture/ACCOUNTING_DATA_OWNERSHIP.md
+  s_1a36ac07fd40f3::t_d6fc6278c8ae1d 1-17
+docs/architecture/EVENT_IDEMPOTENCY_SPECIFICATION.md
+  s_1a36ac07fd40f3::t_d6fc6278c8ae1d 1-31
+docs/architecture/SCHEMA_COMPARISON_MATRIX.md
+  s_1a36ac07fd40f3::t_d6fc6278c8ae1d 1-18
+docs/architecture/ACCOUNTING_SOURCE_OF_TRUTH.md
+  s_1a36ac07fd40f3::t_d6fc6278c8ae1d 1-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7cd6614cc5129db7cf8ff6abf5dca385ba271aeb",
+  "prompts": {},
+  "sessions": {
+    "s_1a36ac07fd40f3": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29ab7-1b07-7490-b874-e0e6b800d2b8",
+        "model": "gpt-6-luna"
+      },
+      "human_author": "dybbuk212 <jkharchafi@outlook.com>"
+    }
+  }
+}
