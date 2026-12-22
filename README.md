@@ -1,7 +1,10 @@
 # Kessef — Comptabilité marocaine SaaS
 
-**Kessef** est un SaaS de comptabilité marocaine (CGNC) construit en TypeScript
-de bout en bout, hébergé sur Cloudflare (Pages + Workers + D1 + R2 + KV + Queues).
+**Kessef** est un ERP marocain unique (CGNC + hypermarché) construit en TypeScript
+dans un monorepo, hébergé sur Cloudflare Workers, D1, R2, KV et Queues. Le
+commerce utilise la même session, le même Worker et la même base tenant que la
+comptabilité : POS, achats et stock alimentent le grand livre par des écritures
+brouillon soumises à validation humaine.
 
 Il reprend le meilleur de deux logiciels existants — sans porter leur stack —
 et les réécrit proprement :
@@ -33,9 +36,11 @@ et les réécrit proprement :
 ```
 kessef/
 ├── apps/api/    Hono sur Workers — auth, tenant-router, routes ledger/EDI, consumer Queue
-├── apps/web/    React 19 + Vite + Tailwind — grille journal clavier, Balance, Grand Livre, EDI
+├── apps/web/    React 19 + Vite + Tailwind — comptabilité et espace commerce hypermarché intégrés
 ├── packages/
 │   ├── ledger-engine/  équilibre, validation, JJMM/Espace, numérotation pièces, lettrage
+│   ├── reconciliation/ banque, règlement carte, caisse, achats 3 pièces, stock-vers-livre
+│   ├── import-engine/  imports idempotents et validations de lots
 │   ├── ma-cgnc/        plan CGNC (seed), ICE/IF, taux TVA, mapping Bilan/CPC
 │   ├── ma-edi/         SIMPL-IS / SIMPL-TVA XML (depuis des centimes entiers)
 │   ├── db/             schémas Drizzle (control + tenant) + migrations SQL + triggers
@@ -136,6 +141,15 @@ Les triggers SQL sont vérifiables sur SQLite local (les migrations
   automatiquement.
 
 ## Commerce hypermarché
+
+Le commerce est un module de ce même monorepo et du même ERP. Il n'a pas de
+deuxième serveur, deuxième authentification ou deuxième ledger. La page
+`/commerce` (menu « Magasin ») lit les magasins, références de stock et clôtures
+POS depuis les routes `/api/commerce/*` du même Worker, routées vers la base D1
+de l'entreprise active. Les écritures commerciales doivent rejoindre les
+journaux existants sous forme de brouillons; le déploiement garde cette étape
+incomplète tant que les règles CGNC et le workflow de validation ne sont pas
+terminés.
 
 `@kessef/reconciliation` centralise les suggestions bancaires et les règles de
 revue settlement carte, dépôt de caisse, rapprochement trois pièces et stock

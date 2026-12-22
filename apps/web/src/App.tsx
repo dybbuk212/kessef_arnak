@@ -13,6 +13,7 @@ import { BilanPage } from "./pages/BilanPage";
 import { LiassePage } from "./pages/LiassePage";
 import { InvoicesPage } from "./pages/InvoicesPage";
 import { TreasuryPage } from "./pages/TreasuryPage";
+import { CommercePage } from "./pages/CommercePage";
 import { SelectOrgPage } from "./pages/SelectOrgPage";
 import { DEMO_BANK_LINES, DEMO_ENTRIES, type DemoBankLine, type DemoEntry } from "./lib/demo-data";
 import { formatLettrageCode, formatPieceNumber, parsePieceNumber } from "@kessef/ledger-engine";
@@ -35,6 +36,7 @@ const PATH_TO_PAGE: Record<string, PageKey> = {
   "/comptes": "comptes",
   "/edi": "edi",
   "/paie": "paie",
+  "/commerce": "commerce",
 };
 
 const PAGE_TO_PATH: Record<PageKey, string> = {
@@ -50,6 +52,7 @@ const PAGE_TO_PATH: Record<PageKey, string> = {
   comptes: "/comptes",
   edi: "/edi",
   paie: "/paie",
+  commerce: "/commerce",
 };
 
 function readInitialPage(): PageKey {
@@ -488,6 +491,7 @@ export default function App() {
           {page === "comptes" && <ChartOfAccountsPage />}
           {page === "edi" && <EdiExportsPage entries={entries} />}
           {page === "paie" && <PayrollPage onPosted={addEntry} onNavigate={setPage} activeOrgName={activeOrgName} />}
+          {page === "commerce" && <CommercePage />}
         </>
       )}
     </AppShell>

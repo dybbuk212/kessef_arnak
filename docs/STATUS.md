@@ -10,7 +10,7 @@ Status as of 2026-12-22. `DONE` means the listed behavior exists and has a local
 | One dedicated D1 per company | MISSING | Current Wrangler config maps `CONTROL_DB` and `TENANT_DB_001` to the same database ID; no safe tenant registry/provisioner |
 | Owner-only company status changes | DONE | `apps/api/src/routes/orgs.ts` checks owner membership before update |
 | Lettrage atomic counter and one-to-one match integrity | DONE | `packages/ledger-engine`, control and tenant migration triggers; existing tests |
-| Store/register/product and POS Z-close APIs | PARTIAL | `apps/api/src/routes/commerce.ts`; no dedicated route modules or complete screens |
+| Store/register/product and POS Z-close APIs plus shared ERP commerce view | PARTIAL | `apps/api/src/routes/commerce.ts`, `apps/web/src/pages/CommercePage.tsx`; no write screens or complete accounting workflow |
 | Purchases, receipts and stock movements | MISSING | Purchasing tables exist; no complete API and UI workflow |
 | Stock count at current CUMP including receipts | DONE | `packages/reconciliation/src/stock.ts` and `packages/reconciliation/test/commerce-reconciliation.test.ts` |
 | Stock-to-books quantity/value review | PARTIAL | Reconciliation engine exists; no close-period gate or operational drill-down |

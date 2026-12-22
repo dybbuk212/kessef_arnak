@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import {
   Banknote, Bell, BookCopy, BookOpen, FileSpreadsheet, Files, FileUp, Landmark, LayoutGrid, ListTree,
-  LogOut, Moon, Receipt, Scale, Search, Settings, Sun, Wallet,
+  LogOut, Moon, Receipt, Scale, Search, Settings, ShoppingBasket, Sun, Wallet,
 } from "lucide-react";
 import { DEMO_ORG } from "../../lib/demo-data";
 import { useTheme } from "../../lib/theme";
@@ -19,7 +19,8 @@ export type PageKey =
   | "grand-livre"
   | "comptes"
   | "edi"
-  | "paie";
+  | "paie"
+  | "commerce";
 
 const NAV: Array<{ key: PageKey; label: string; icon: typeof LayoutGrid }> = [
   { key: "dashboard", label: "Accueil", icon: LayoutGrid },
@@ -34,6 +35,7 @@ const NAV: Array<{ key: PageKey; label: string; icon: typeof LayoutGrid }> = [
   { key: "comptes", label: "Plan", icon: ListTree },
   { key: "edi", label: "EDI", icon: FileUp },
   { key: "paie", label: "Paie", icon: Banknote },
+  { key: "commerce", label: "Magasin", icon: ShoppingBasket },
 ];
 
 /** Lime dome swooping OVER the active nav item (reference design). */
