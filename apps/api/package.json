@@ -13,6 +13,7 @@
   "dependencies": {
     "@kessef/db": "workspace:*",
     "@kessef/ledger-engine": "workspace:*",
+    "@kessef/reconciliation": "workspace:*",
     "@kessef/ma-cgnc": "workspace:*",
     "@kessef/ma-edi": "workspace:*",
     "@kessef/ma-payroll": "workspace:*",

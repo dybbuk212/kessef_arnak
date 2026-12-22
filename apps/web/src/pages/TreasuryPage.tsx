@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { formatCentimesToMad, summarizeReconciliation } from "@kessef/ledger-engine";
+import { formatCentimesToMad } from "@kessef/ledger-engine";
+import { summarizeReconciliation } from "@kessef/reconciliation";
 import { ArrowRight, CheckCircle2, Landmark, Plus, Wallet } from "lucide-react";
 import { DEMO_BANK_ACCOUNT, DEMO_ORG, type DemoBankLine, type DemoEntry } from "../lib/demo-data";
 import { hasRealApi, ledgerApi, readApiError } from "../lib/api-client";

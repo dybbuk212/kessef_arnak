@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
+import { formatCentimesToMad } from "@kessef/ledger-engine";
 import {
-  autoMatch, formatCentimesToMad, suggestBankMatches, summarizeReconciliation,
+  autoMatch, suggestBankMatches, summarizeReconciliation,
   type LedgerBankLineInput,
-} from "@kessef/ledger-engine";
+} from "@kessef/reconciliation";
 import { CircleCheck, Download, Lock, ShoppingBag } from "lucide-react";
 import { DEMO_BANK_ACCOUNT, DEMO_ORG, type DemoBankLine, type DemoEntry } from "../lib/demo-data";
 import { frDateLabel, PageHeader, type PageKey } from "../components/layout/AppShell";

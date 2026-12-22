@@ -20,6 +20,7 @@ import { treasuryRoute } from "./routes/treasury";
 import { payrollRoute } from "./routes/payroll";
 import { handleEdiQueue, type EdiQueueMessage } from "./queues/edi-consumer";
 import { handleImportQueue, type ImportQueueMessage } from "./queues/import-consumer";
+import { commerceRoute } from "./routes/commerce";
 
 const base = new Hono<AppEnv>();
 
@@ -79,6 +80,7 @@ base.use("/api/invoices/*", requireAuth, resolveTenant, tenantApiLimit, auditLog
 base.use("/api/exercices/*", requireAuth, resolveTenant, tenantApiLimit, auditLog);
 base.use("/api/treasury/*", requireAuth, resolveTenant, tenantApiLimit, auditLog);
 base.use("/api/payroll/*", requireAuth, resolveTenant, tenantApiLimit, auditLog);
+base.use("/api/commerce/*", requireAuth, resolveTenant, tenantApiLimit, auditLog);
 base.use("/api/grand-livre", requireAuth, resolveTenant, tenantApiLimit, auditLog);
 base.use("/api/grand-livre/*", requireAuth, resolveTenant, tenantApiLimit, auditLog);
 
@@ -115,6 +117,8 @@ export const app = base
   .route("/api/ledger/edi", ediRoute)
   .route("/api/ledger/bank", bankRoute)
   .route("/api/ledger/imports", importsRoute);
+
+app.route("/api/commerce", commerceRoute);
 
 app.onError((err, c) => {
   console.error("Unhandled Worker error:", err);

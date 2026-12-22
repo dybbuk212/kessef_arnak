@@ -5,12 +5,12 @@ import { z } from "zod";
 import { accounts, bankAccounts, bankStatementLines, entryLines, journalEntries, tiers } from "@kessef/db/tenant";
 import {
   autoMatch,
-  formatLettrageCode,
   suggestBankMatches,
   summarizeReconciliation,
   type BankLineInput,
   type LedgerBankLineInput,
-} from "@kessef/ledger-engine";
+} from "@kessef/reconciliation";
+import { formatLettrageCode } from "@kessef/ledger-engine";
 import { zodIssues, type AppEnv } from "../env";
 import { requireRole } from "../middleware/auth";
 

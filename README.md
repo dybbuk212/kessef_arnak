@@ -135,6 +135,15 @@ Les triggers SQL sont vérifiables sur SQLite local (les migrations
   **brouillon** dans la D1 du tenant + rapport JSON dans R2. Rien n'est posté
   automatiquement.
 
+## Commerce hypermarché
+
+`@kessef/reconciliation` centralise les suggestions bancaires et les règles de
+revue settlement carte, dépôt de caisse, rapprochement trois pièces et stock
+contre grand livre. L'API `/api/commerce` expose les magasins, caisses, produits,
+stock disponible et les Z-clôtures POS idempotentes. Les écritures comptables
+restent à créer en brouillon via une règle CGNC validée par le comptable; une
+suggestion ou une clôture importée ne poste rien automatiquement.
+
 ## Build & déploiement (Git + Cloudflare)
 
 Voir **[DEPLOY.md](./DEPLOY.md)** pour le Worker unique avec web assets,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { suggestBankMatches, autoMatch, summarizeReconciliation, ledgerSignedAmount } from "../src/reconciliation";
+import { suggestBankMatches, autoMatch, summarizeReconciliation, ledgerSignedAmount } from "../src/bank";
 
 // Bank statement lines from the bank (signed: + in / - out)
 const bankLines = [

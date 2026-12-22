@@ -12,6 +12,7 @@
   "dependencies": {
     "@kessef/import-engine": "file:../../packages/import-engine",
     "@kessef/ledger-engine": "file:../../packages/ledger-engine",
+    "@kessef/reconciliation": "workspace:*",
     "@kessef/ma-cgnc": "file:../../packages/ma-cgnc",
     "@kessef/ma-edi": "file:../../packages/ma-edi",
     "@kessef/ma-payroll": "workspace:^",

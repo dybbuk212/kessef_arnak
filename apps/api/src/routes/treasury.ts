@@ -2,7 +2,7 @@ import { Hono } from "hono";
 import { and, desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/d1";
 import { bankAccounts, bankStatementLines, entryLines, journalEntries } from "@kessef/db/tenant";
-import { summarizeReconciliation, type BankLineInput } from "@kessef/ledger-engine";
+import { summarizeReconciliation, type BankLineInput } from "@kessef/reconciliation";
 import type { AppEnv } from "../env";
 
 export const treasuryRoute = new Hono<AppEnv>();
