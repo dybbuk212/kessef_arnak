@@ -6,6 +6,7 @@
  *     --ice 001234567890123 --if 1234567 \
  *     --binding TENANT_DB_001 --owner-user-id <user-uuid> \
  *     [--rc 45231] [--rc-city Tanger] [--plan starter] [--year 2026] [--local]
+ * Remote changes additionally require --remote --confirm-remote.
  *
  * Steps: wrangler d1 create -> apply packages/db/migrations/tenant ->
  * seed CGNC accounts + Moroccan journals + fiscal year -> register the org +
@@ -21,7 +22,7 @@ import { parseArgs } from "node:util";
 import {
   CGNC_ACCOUNTS_SEED,
   DEFAULT_MOROCCAN_JOURNALS,
-} from "../packages/ma-cgnc/src/accounts-seed";
+} from "../packages/ma-cgnc/src/accounts-seed.ts";
 
 const WRANGLER_CONFIG = resolve("apps/api/wrangler.toml");
 
@@ -85,12 +86,17 @@ function main(): void {
       year: { type: "string", default: "2026" },
       env: { type: "string" },
       local: { type: "boolean", default: false },
+      remote: { type: "boolean", default: false },
+      "confirm-remote": { type: "boolean", default: false },
     },
   });
 
   if (!values.slug || !values.name || !values.ice || !values.if || !values.binding || !values["owner-user-id"]) {
     throw new Error("Required flags: --slug --name --ice --if --binding --owner-user-id");
   }
+  if (values.local === values.remote) throw new Error("Choose exactly one mode: --local, or --remote --confirm-remote.");
+  if (values.remote && !values["confirm-remote"]) throw new Error("Remote provisioning is blocked without --confirm-remote.");
+  if (values.local && values["confirm-remote"]) throw new Error("Do not combine --local with --confirm-remote.");
   if (!/^\d{15}$/.test(values.ice)) throw new Error(`Invalid Moroccan ICE "${values.ice}": expected 15 digits.`);
   if (!/^\d{7,8}$/.test(values.if)) throw new Error(`Invalid Identifiant Fiscal "${values.if}": expected 7-8 digits.`);
 

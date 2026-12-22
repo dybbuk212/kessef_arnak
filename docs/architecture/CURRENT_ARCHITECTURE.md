@@ -23,8 +23,8 @@ The archive is treated as a reference source. It has not been extracted or copie
 1. `apps/api/wrangler.toml` maps `CONTROL_DB` and `TENANT_DB_001` to the identical database ID. The organization onboarding gate is false, so this must not be enabled in this state.
 2. `scripts/provision-tenant-d1.ts` can create and mutate remote D1 by default, then writes an organization and membership. Do not run it during this audit.
 3. D1 access uses named Worker bindings (`env[d1BindingName]`). New tenant databases require bindings configured on the Worker; the code cannot safely accept an arbitrary database chosen by a browser.
-4. Accounting entry creation supports `postImmediately` and defaults it to true. This conflicts with the target rule that operational events create drafts and a person posts after review. Existing deliberate accounting UI use must be preserved and separately authorized; commerce must always create drafts.
-5. Commerce APIs include store/register/product reads/writes and POS Z-closing intake. The new `/commerce` view is read-only. Purchase, goods-receipt, stock-movement, event-to-draft and end-to-end reconciliation workflows remain incomplete (`docs/STATUS.md`).
+4. On the implementation branch, omitted `postImmediately` now defaults to false. Explicit user-authorized accounting entry submission can still request immediate posting; operational event APIs must not use that path. Posting remains role-gated.
+5. Commerce APIs include store/register/product reads/writes and POS Z-closing intake. POS source-key reuse now checks canonical payload hash, logs changed-payload conflicts, and ledger reversals have a database-backed unique link. The `/commerce` view is read-only. Purchase, goods-receipt, stock-movement, event-to-draft and end-to-end reconciliation workflows remain incomplete (`docs/STATUS.md`).
 
 ## Evidence boundary
 
