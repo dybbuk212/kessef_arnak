@@ -7,7 +7,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       # No `version:` here: pnpm/action-setup reads "packageManager"
       # (pnpm@9.12.0) from the root package.json. Specifying a version in
       # BOTH places fails with "Multiple versions of pnpm specified".
