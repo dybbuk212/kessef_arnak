@@ -24,7 +24,7 @@
     "@kessef/import-engine": "workspace:*"
   },
   "devDependencies": {
-    "wrangler": "^4.176.0",
+    "wrangler": "^4.177.0",
     "@cloudflare/workers-types": "^4.20241205.0",
     "typescript": "^5.9.3"
   }

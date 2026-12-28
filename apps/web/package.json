@@ -18,7 +18,7 @@
     "@kessef/ma-payroll": "workspace:^",
     "exceljs": "^4.4.0",
     "jspdf": "4.2.1",
-    "lucide-react": "^1.94.0",
+    "lucide-react": "^1.96.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -26,9 +26,9 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3",
-    "vite": "^8.4.4"
+    "vite": "^8.4.6"
   }
 }
